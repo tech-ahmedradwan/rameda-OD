@@ -1,0 +1,60 @@
+body {
+    margin: 0;
+    font-family: 'Inter';
+    background: #0f172a;
+    color: white;
+}
+
+.layout {
+    display: flex;
+}
+
+.sidebar {
+    width: 220px;
+    background: #020617;
+    padding: 20px;
+    height: 100vh;
+}
+
+.sidebar button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background: #6366f1;
+    border: none;
+    border-radius: 8px;
+    color: white;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+}
+
+.stats {
+    display: flex;
+    gap: 15px;
+}
+
+.stat {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    flex: 1;
+}
+
+.tabs button {
+    margin: 10px 5px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #334155;
+    color: white;
+}
+
+.job {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 10px;
+}

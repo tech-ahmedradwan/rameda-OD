@@ -1,0 +1,20 @@
+
+
+
+// =========================
+// 🚀 FULL HR INTERNAL SYSTEM (CLEAN + BEAUTIFUL UI)
+// =========================
+// FOLDERS:
+// /dashboard
+// /request
+
+
+// =========================
+// ✅ TEST CASES
+// =========================
+// 1. Create request → redirect dashboard
+// 2. يظهر في Pending
+// 3. Approve → يتحول Approved
+// 4. Tabs تشتغل
+// 5. Stats تتحدث
+// 6. Navigation شغال

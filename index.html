@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium OD & Syndication System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-accent: #00f2fe;
+            --secondary-accent: #4facfe;
+            --glass-base: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-highlight: rgba(255, 255, 255, 0.2);
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --bg-dark: #0f172a;
+            --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            --danger: #ff4757;
+            --success: #2ed573;
+            --warning: #ffa502;
+            --linkedin: #0077b5;
+            --wuzzuf: #0055D9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(79, 172, 254, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(0, 242, 254, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(79, 172, 254, 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(0, 242, 254, 0.1) 0px, transparent 50%);
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 280px;
+            padding: 2.5rem 2rem;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.4) 100%);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            z-index: 20;
+            transition: all 0.3s ease;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2.5rem 4rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            position: relative;
+            scroll-behavior: smooth;
+        }
+
+        h1 {
+            font-weight: 700;
+            font-size: 2rem;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-weight: 600;
+            font-size: 1.25rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary-accent), var(--secondary-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            -webkit-text-fill-color: initial;
+            color: var(--primary-accent);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .nav-item {
+            padding: 12px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: var(--glass-base);
+            color: var(--text-main);
+            border-left: 3px solid var(--primary-accent);
+            transform: translateX(5px);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeInDown 0.5s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .header-title p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary-accent), var(--primary-accent));
+            color: #0f172a;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+        }
+
+        .btn-outline:hover {
+            background: var(--glass-highlight);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--glass-base);
+            padding: 6px 16px 6px 6px;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary-accent), var(--primary-accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .glass-card {
+            background: var(--glass-base);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        .pipeline-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            position: relative;
+            margin-top: 1rem;
+            padding: 2rem 0;
+            isolation: isolate;
+        }
+
+        .pipeline-container::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 5%;
+            right: 5%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--glass-border) 0%, var(--primary-accent) 50%, var(--glass-border) 100%);
+            background-size: 200% 100%;
+            animation: moveGradient 3s linear infinite;
+            z-index: -1;
+            border-radius: 3px;
+        }
+
+        .stage-card {
+            position: relative;
+            z-index: 1;
+            width: 23%;
+            text-align: center;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+        }
+
+        .stage-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary-accent);
+            background: rgba(15, 23, 42, 0.95);
+            box-shadow: 0 15px 35px -5px rgba(0, 242, 254, 0.2);
+        }
+
+        .icon-wrapper {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: var(--glass-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+            border: 1px solid var(--glass-border);
+            color: var(--primary-accent);
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .stage-card:hover .icon-wrapper {
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .stage-metric {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0.5rem 0;
+        }
+
+        .details-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2.5rem;
+        }
+
+        .activity-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 20px;
+            border-bottom: 1px solid var(--glass-border);
+            margin-bottom: 2rem;
+            padding-bottom: 10px;
+        }
+
+        .tab {
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 5px 10px;
+            position: relative;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .tab.active {
+            color: var(--primary-accent);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -11px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-accent);
+            border-radius: 3px;
+        }
+
+        .req-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            background: var(--glass-base);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+
+        .req-row:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .req-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .req-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: color 0.3s;
+        }
+
+        .req-info:hover .req-title {
+            color: var(--primary-accent);
+        }
+
+        .req-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+        }
+
+        .platform-badges {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .plat-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .plat-li {
+            background: var(--linkedin);
+        }
+
+        .plat-wz {
+            background: var(--wuzzuf);
+        }
+
+        .req-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: rgba(255, 165, 2, 0.1);
+            color: var(--warning);
+            border: 1px solid rgba(255, 165, 2, 0.3);
+        }
+
+        .status-approved {
+            background: rgba(46, 213, 115, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(46, 213, 115, 0.3);
+        }
+
+        .status-live {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--primary-accent);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+        }
+
+        .status-closed {
+            background: rgba(255, 71, 87, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+        }
+
+        .btn-action {
+            background: rgba(46, 213, 115, 0.2);
+            color: var(--success);
+            border: 1px solid var(--success);
+            padding: 8px 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .btn-publish {
+            background: linear-gradient(135deg, #0077b5, #00f2fe);
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .btn-copy-post {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--primary-accent);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            padding: 6px 12px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .btn-copy-post:hover {
+            background: rgba(0, 242, 254, 0.2);
+        }
+
+        .btn-danger-outline {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-danger-outline:hover {
+            background: var(--danger);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(255, 71, 87, 0.4);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid var(--primary-accent);
+            box-shadow: 0 15px 50px rgba(0, 242, 254, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: var(--primary-accent);
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--danger);
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            width: 35%;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding-top: 2px;
+        }
+
+        .detail-value {
+            width: 65%;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .detail-block {
+            padding: 15px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .detail-block .detail-label {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .detail-block .detail-value {
+            width: 100%;
+            font-weight: 400;
+            font-size: 0.95rem;
+            white-space: pre-wrap;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .copy-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .copy-box textarea {
+            width: 100%;
+            min-height: 250px;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-family: inherit;
+            resize: vertical;
+            outline: none;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--glass-highlight);
+            border: none;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.3s;
+            z-index: 2;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-accent);
+            color: #000;
+        }
+
+        /* ---- PUBLISH STATUS BANNER ---- */
+        .publish-notice {
+            background: rgba(0, 242, 254, 0.08);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--primary-accent);
+        }
+
+        .kanban-board {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            min-height: 60vh;
+        }
+
+        .kanban-col {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .kanban-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .col-count {
+            background: var(--glass-base);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .candidate-card {
+            background: var(--glass-base);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .candidate-card:hover {
+            border-color: var(--primary-accent);
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .candidate-name {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .candidate-role {
+            font-size: 0.85rem;
+            color: var(--primary-accent);
+            margin-bottom: 10px;
+        }
+
+        .candidate-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .candidate-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 10px;
+        }
+
+        .btn-small {
+            flex: 1;
+            padding: 5px 0;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .btn-move {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--primary-accent);
+            border-color: rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-move:hover {
+            background: var(--primary-accent);
+            color: #000;
+        }
+
+        .form-section-title {
+            color: var(--primary-accent);
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 0.5rem;
+            margin: 2.5rem 0 1.5rem 0;
+            font-weight: 500;
+        }
+
+        .form-section-title:first-child {
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+        }
+
+        .form-group.span-2 {
+            grid-column: span 2;
+        }
+
+        .form-group.span-3 {
+            grid-column: span 3;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+        }
+
+        .glass-input,
+        .glass-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .glass-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .glass-input:focus,
+        .glass-textarea:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .custom-dropdown {
+            position: relative;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .dropdown-selected {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-options {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            margin-top: 5px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .custom-dropdown.active .dropdown-options {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-option {
+            padding: 10px 16px;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .dropdown-option:hover {
+            background: var(--glass-highlight);
+            color: var(--text-main);
+            padding-left: 20px;
+        }
+
+        .platform-checkboxes {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .platform-card {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: calc(33% - 14px);
+        }
+
+        .platform-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .platform-card input {
+            display: none;
+        }
+
+        .checkbox-custom {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--glass-border);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .checkbox-custom i {
+            color: transparent;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .platform-card input:checked+.checkbox-custom {
+            background: var(--primary-accent);
+            border-color: var(--primary-accent);
+        }
+
+        .platform-card input:checked+.checkbox-custom i {
+            color: #000;
+        }
+
+        .platform-card input:checked~span {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .priority-options {
+            display: flex;
+            gap: 15px;
+        }
+
+        .priority-options input[type="radio"] {
+            display: none;
+        }
+
+        .priority-label {
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        #priority-low:checked+label {
+            background: rgba(46, 213, 115, 0.2);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        #priority-med:checked+label {
+            background: rgba(255, 165, 2, 0.2);
+            border-color: var(--warning);
+            color: var(--warning);
+        }
+
+        #priority-high:checked+label {
+            background: rgba(255, 71, 87, 0.2);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .applicant-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 75vh;
+        }
+
+        .applicant-card {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(15, 23, 42, 0.8);
+            border-top: 4px solid var(--primary-accent);
+        }
+
+        .file-drop-zone {
+            border: 2px dashed var(--glass-border);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.2);
+            margin-top: 10px;
+        }
+
+        .file-drop-zone:hover {
+            border-color: var(--primary-accent);
+            background: rgba(0, 242, 254, 0.05);
+        }
+
+        .file-drop-zone i {
+            font-size: 3rem;
+            color: var(--secondary-accent);
+            margin-bottom: 1rem;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--success);
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(46, 213, 115, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+        }
+
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes moveGradient {
+            0% {
+                background-position: 0% 0%;
+            }
+
+            100% {
+                background-position: 200% 0%;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="main-sidebar">
+        <div class="logo"><i class="fas fa-layer-group"></i> SyncHR</div>
+        <ul class="nav-menu">
+            <li class="nav-item active" id="nav-dashboard" onclick="switchView('dashboard')"><i
+                    class="fas fa-border-all"></i> Dashboard</li>
+            <li class="nav-item" id="nav-req-list" onclick="switchView('req-list')"><i
+                    class="fas fa-broadcast-tower"></i> Job Syndication</li>
+            <li class="nav-item" id="nav-consolidation"
+                onclick="appState.candidateFilter=null; switchView('consolidation')"><i class="fas fa-filter"></i>
+                Consolidation</li>
+            <li class="nav-item"><i class="fas fa-chart-pie"></i> Analytics</li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header id="main-header">
+            <div class="header-title">
+                <h1 id="page-title">Recruitment Pulse</h1>
+                <p id="page-subtitle">Live organizational pipeline & metrics</p>
+            </div>
+            <div class="header-actions" id="header-actions">
+                <button class="btn btn-primary" id="btn-create-req" onclick="switchView('req-form')">
+                    <i class="fas fa-plus"></i> New Job Req
+                </button>
+                <div class="user-profile">
+                    <div class="avatar">AP</div>
+                    <span style="font-weight:500; font-size:0.95rem; padding-right:8px;">Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="view-dashboard" class="view-section active">
+            <div class="pipeline-container">
+                <div class="glass-card stage-card" onclick="quickFilterList('pending')">
+                    <div class="icon-wrapper"><i class="fas fa-file-signature"></i></div>
+                    <h3 class="stage-title">Pending Approvals</h3>
+                    <p class="stage-metric" id="dash-pending">0</p>
+                </div>
+                <div class="glass-card stage-card" onclick="quickFilterList('approved')">
+                    <div class="icon-wrapper"><i class="fas fa-check-double"></i></div>
+                    <h3 class="stage-title">Ready to Publish</h3>
+                    <p class="stage-metric" id="dash-approved">0</p>
+                </div>
+                <div class="glass-card stage-card" onclick="quickFilterList('live')">
+                    <div class="icon-wrapper"><i class="fas fa-satellite-dish"></i></div>
+                    <h3 class="stage-title">Live on Boards</h3>
+                    <p class="stage-metric" id="dash-live">0</p>
+                </div>
+                <div class="glass-card stage-card" onclick="appState.candidateFilter=null; switchView('consolidation')">
+                    <div class="icon-wrapper"><i class="fas fa-users"></i></div>
+                    <h3 class="stage-title">Active Candidates</h3>
+                    <p class="stage-metric" id="dash-applied">0</p>
+                </div>
+            </div>
+            <div class="details-section">
+                <div class="glass-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <h2>Live Publishing Feed</h2>
+                        <i class="fas fa-broadcast-tower"
+                            style="color:var(--primary-accent); animation: pulse 2s infinite;"></i>
+                    </div>
+                    <ul class="activity-list" id="dashboard-activity-feed"></ul>
+                </div>
+                <div class="glass-card"
+                    style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+                    <svg width="100" height="100" viewBox="0 0 120 120">
+                        <circle cx="60" cy="60" r="54" fill="none" stroke="var(--glass-border)" stroke-width="8" />
+                        <circle cx="60" cy="60" r="54" fill="none" stroke="url(#gradient)" stroke-width="8"
+                            stroke-dasharray="339" stroke-dashoffset="80" stroke-linecap="round"
+                            transform="rotate(-90 60 60)" />
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#00f2fe" />
+                                <stop offset="100%" stop-color="#4facfe" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <h3 style="margin-top:15px;">System Health</h3>
+                    <p style="color:var(--text-muted); margin-top:5px; font-size:0.9rem;">100% successful API
+                        handshakes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- JOB LIST -->
+        <section id="view-req-list" class="view-section">
+            <div class="glass-card">
+                <div class="tabs">
+                    <div class="tab active" onclick="filterList('all',this)">All Jobs</div>
+                    <div class="tab" id="tab-pending" onclick="filterList('pending',this)">Pending</div>
+                    <div class="tab" id="tab-approved" onclick="filterList('approved',this)">Ready to Publish</div>
+                    <div class="tab" id="tab-live" onclick="filterList('live',this)">Live / Published</div>
+                    <div class="tab" id="tab-closed" onclick="filterList('closed',this)">Closed / Hired</div>
+                </div>
+                <div id="req-list-render-area"></div>
+            </div>
+        </section>
+
+        <!-- JOB FORM -->
+        <section id="view-req-form" class="view-section">
+            <div class="glass-card" style="padding:2.5rem 3rem;">
+                <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:2rem;">Ensure all required metadata
+                    is filled for successful parsing by LinkedIn and Wuzzuf APIs.</p>
+                <form id="new-req-form" onsubmit="submitRequisition(event)">
+
+                    <h3 class="form-section-title">1. Basic Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group span-2">
+                            <label class="form-label">Job Title</label>
+                            <input type="text" id="input-title" class="glass-input"
+                                placeholder="e.g. Senior Frontend Engineer" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Department</label>
+                            <div class="custom-dropdown" onclick="toggleDropdown(this)">
+                                <div class="dropdown-selected"><span class="val-text">Engineering</span><i
+                                        class="fas fa-chevron-down"></i></div>
+                                <div class="dropdown-options">
+                                    <div class="dropdown-option" onclick="selectDropdownVal(this,'Engineering')">
+                                        Engineering</div>
+                                    <div class="dropdown-option" onclick="selectDropdownVal(this,'Marketing')">Marketing
+                                    </div>
+                                    <div class="dropdown-option" onclick="selectDropdownVal(this,'Design')">Design</div>
+                                    <div class="dropdown-option" onclick="selectDropdownVal(this,'Supply Chain')">Supply
+                                        Chain</div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="input-dept" value="Engineering">
+                        </div>
+                        <div class="form-group span-2">
+                            <label class="form-label">Location (City, Country)</label>
+                            <input type="text" id="input-loc" class="glass-input" placeholder="e.g. Cairo, Egypt"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Industry</label>
+                            <input type="text" id="input-industry" class="glass-input"
+                                placeholder="e.g. Information Technology" required>
+                        </div>
+                        <div class="form-group span-2">
+                            <label class="form-label">Job Categories (Optional)</label>
+                            <input type="text" id="input-categories" class="glass-input"
+                                placeholder="e.g. Logistics/Supply Chain, Manufacturing">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Salary (Optional)</label>
+                            <input type="text" id="input-salary" class="glass-input"
+                                placeholder="e.g. Confidential or $5k-$7k">
+                        </div>
+                    </div>
+
+                    <h3 class="form-section-title">2. Role Logistics & Categorization</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Workplace Type</label>
+                            <div class="custom-dropdown" onclick="toggleDropdown(this)">
+                                <div class="dropdown-selected"><span class="val-text">Remote</span><i
+                                        class="fas fa-chevron-down"></i></div>
+                                <div class="dropdown-options">
+                                    <div class="dropdown-option" onclick="selectDropdownVal(this,'On-site')">On-site
+                                    </div>
+                                    <div class="dropdown-option" onclick="selectDropdownVal(this,'Hybrid')">Hybrid</div>
+                                    <div class="dropdown-option" onclick="selectDropdownVal(this,'Remote')">Remote</div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="input-workplace" value="Remote">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Employment Type</label>
+                            <div class="custom-dropdown" onclick="toggleDropdown(this)">
+                                <div class="dropdown-selected"><span class="val-text">Full-Time</span><i
+                                        class="fas fa-chevron-down"></i></div>
+                                <div class="dropdown-options">
+                                    <div class="dropdown-option" onclick="selectDropdownVal(this,'Full-Time')">Full-Time
+                                    </div>
+                                    <div class="dropdown-option" onclick="selectDropdownVal(this,'Contract')">Contract
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="input-emptype" value="Full-Time">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Career Level</label>
+                            <div class="custom-dropdown" onclick="toggleDropdown(this)">
+                                <div class="dropdown-selected"><span class="val-text">Mid-Level</span><i
+                                        class="fas fa-chevron-down"></i></div>
+                                <div class="dropdown-options">
+                                    <div class="dropdown-option" onclick="selectDropdownVal(this,'Entry Level')">Entry
+                                        Level</div>
+                                    <div class="dropdown-option" onclick="selectDropdownVal(this,'Mid-Level')">Mid-Level
+                                    </div>
+                                    <div class="dropdown-option" onclick="selectDropdownVal(this,'Senior')">Senior</div>
+                                    <div class="dropdown-option" onclick="selectDropdownVal(this,'Manager')">Manager
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="input-seniority" value="Mid-Level">
+                        </div>
+                    </div>
+
+                    <h3 class="form-section-title">3. Priority Level</h3>
+                    <div class="form-group span-3">
+                        <div class="priority-options">
+                            <input type="radio" name="priority" id="priority-low" value="low">
+                            <label for="priority-low" class="priority-label">Low Priority</label>
+                            <input type="radio" name="priority" id="priority-med" value="med" checked>
+                            <label for="priority-med" class="priority-label">Medium Priority</label>
+                            <input type="radio" name="priority" id="priority-high" value="high">
+                            <label for="priority-high" class="priority-label">High / Urgent</label>
+                        </div>
+                    </div>
+
+                    <h3 class="form-section-title">4. Requirements & Details</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Education Level</label>
+                            <div class="custom-dropdown" onclick="toggleDropdown(this)">
+                                <div class="dropdown-selected"><span class="val-text">Bachelor's Degree</span><i
+                                        class="fas fa-chevron-down"></i></div>
+                                <div class="dropdown-options">
+                                    <div class="dropdown-option" onclick="selectDropdownVal(this,'High School')">High
+                                        School</div>
+                                    <div class="dropdown-option"
+                                        onclick="selectDropdownVal(this,&quot;Bachelor\'s Degree&quot;)">Bachelor's
+                                        Degree</div>
+                                    <div class="dropdown-option"
+                                        onclick="selectDropdownVal(this,&quot;Master\'s Degree&quot;)">Master's Degree
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="input-education" value="Bachelor's Degree">
+                        </div>
+                        <div class="form-group span-2">
+                            <label class="form-label">Experience</label>
+                            <input type="text" id="input-exp" class="glass-input" placeholder="e.g. 10 to 15 years"
+                                required>
+                        </div>
+                        <div class="form-group span-3">
+                            <label class="form-label">Skills & Tools (Comma separated)</label>
+                            <input type="text" id="input-skills" class="glass-input"
+                                placeholder="e.g. Manufacturing, Production, Pharmacy" required>
+                        </div>
+                        <div class="form-group span-3">
+                            <label class="form-label">Job Description</label>
+                            <textarea id="input-desc" class="glass-textarea" placeholder="Enter full job description..."
+                                required></textarea>
+                        </div>
+                        <div class="form-group span-3">
+                            <label class="form-label">Job Requirements</label>
+                            <textarea id="input-reqs" class="glass-textarea"
+                                placeholder="Enter candidate requirements..." required></textarea>
+                        </div>
+                        <div class="form-group span-3">
+                            <label class="form-label">We Offer (Optional)</label>
+                            <textarea id="input-offers" class="glass-textarea"
+                                placeholder="e.g. Car allowance, Medical insurance..."></textarea>
+                        </div>
+                    </div>
+
+                    <h3 class="form-section-title">5. Publishing Platforms</h3>
+                    <div class="platform-checkboxes">
+                        <label class="platform-card">
+                            <input type="checkbox" name="platforms" value="linkedin" checked>
+                            <div class="checkbox-custom"><i class="fas fa-check"></i></div>
+                            <i class="fab fa-linkedin" style="font-size:1.5rem; color:var(--linkedin);"></i>
+                            <span>LinkedIn API</span>
+                        </label>
+                        <label class="platform-card">
+                            <input type="checkbox" name="platforms" value="wuzzuf" checked>
+                            <div class="checkbox-custom"><i class="fas fa-check"></i></div>
+                            <i class="fas fa-briefcase" style="font-size:1.5rem; color:var(--wuzzuf);"></i>
+                            <span>Wuzzuf Feed</span>
+                        </label>
+                    </div>
+
+                    <div
+                        style="display:flex; justify-content:flex-end; gap:15px; margin-top:2.5rem; border-top:1px solid var(--glass-border); padding-top:1.5rem;">
+                        <button type="button" class="btn btn-outline" onclick="switchView('req-list')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Requisition <i
+                                class="fas fa-arrow-right"></i></button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- PUBLIC APPLY -->
+        <section id="view-public-apply" class="view-section">
+            <button class="btn btn-outline" style="position:absolute; top:1rem; left:2rem; z-index:10;"
+                onclick="exitApplicantPreview()">
+                <i class="fas fa-arrow-left"></i> Back to ATS Admin
+            </button>
+            <div class="applicant-wrapper">
+                <div class="glass-card applicant-card">
+                    <div style="text-align:center; margin-bottom:2rem;">
+                        <h2 id="apply-job-title" style="color:var(--primary-accent); font-size:1.8rem;">Role Title</h2>
+                        <p style="color:var(--text-muted); margin-top:5px;">Careers Portal</p>
+                    </div>
+                    <form id="applicant-submit-form" onsubmit="simulateFirebaseUpload(event)">
+                        <input type="hidden" id="apply-job-hidden-title">
+                        <div style="margin-bottom:1.5rem;">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="cand-name" class="glass-input" placeholder="e.g. John Doe" required>
+                        </div>
+                        <div style="margin-bottom:1.5rem;">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" id="cand-email" class="glass-input" placeholder="john@example.com"
+                                required>
+                        </div>
+                        <div style="margin-bottom:1.5rem;">
+                            <label class="form-label">LinkedIn Profile URL</label>
+                            <input type="url" id="cand-li" class="glass-input"
+                                placeholder="https://linkedin.com/in/johndoe" required>
+                        </div>
+                        <div style="margin-bottom:2.5rem;">
+                            <label class="form-label">Resume / CV</label>
+                            <div class="file-drop-zone" id="cv-drop-zone"
+                                onclick="document.getElementById('cand-cv').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p style="font-weight:500;" id="cv-file-name">Click here to upload PDF or DOCX</p>
+                                <p style="font-size:0.8rem; color:var(--text-muted); margin-top:5px;">Max size 5MB</p>
+                                <input type="file" id="cand-cv" accept=".pdf,.doc,.docx" style="display:none;"
+                                    onchange="handleFileSelect(event)" required>
+                            </div>
+                        </div>
+                        <button type="submit" id="submit-application-btn" class="btn btn-primary"
+                            style="width:100%; padding:16px; font-size:1.1rem;">
+                            Submit Application <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONSOLIDATION -->
+        <section id="view-consolidation" class="view-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                <p id="consolidation-subtitle" style="color:var(--text-muted); font-size:0.95rem;">Review resumes
+                    automatically parsed from Job Boards.</p>
+                <button id="clear-filter-btn" class="btn btn-outline" style="display:none;"
+                    onclick="clearApplicantFilter()">
+                    <i class="fas fa-times"></i> View All Candidates
+                </button>
+            </div>
+            <div class="kanban-board">
+                <div class="kanban-col">
+                    <div class="kanban-header"><span>New Applications</span><span class="col-count"
+                            id="count-applied">0</span></div>
+                    <div id="col-applied" style="display:flex; flex-direction:column; gap:15px;"></div>
+                </div>
+                <div class="kanban-col">
+                    <div class="kanban-header"><span style="color:var(--warning)">Screening</span><span
+                            class="col-count" id="count-screening">0</span></div>
+                    <div id="col-screening" style="display:flex; flex-direction:column; gap:15px;"></div>
+                </div>
+                <div class="kanban-col">
+                    <div class="kanban-header"><span style="color:var(--success)">Shortlisted</span><span
+                            class="col-count" id="count-shortlisted">0</span></div>
+                    <div id="col-shortlisted" style="display:flex; flex-direction:column; gap:15px;"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL -->
+    <div id="global-modal" class="modal-overlay" onclick="closeModalOutside(event)">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2 id="modal-title">Details</h2>
+                <button class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modal-body-content"></div>
+        </div>
+    </div>
+
+    <div id="toast"><i class="fas fa-check-circle"></i> <span id="toast-msg">Success</span></div>
+
+    <script>
+        // ==========================================
+        // STATE
+        // ==========================================
+        const appState = {
+            currentFilter: 'all',
+            candidateFilter: null,
+            requisitions: [
+                {
+                    id: 101, title: 'Warehouse Manager', dept: 'Supply Chain', loc: 'Cairo, Egypt',
+                    workplace: 'On-site', type: 'Full-Time', seniority: 'Manager', exp: '10 to 15 years',
+                    education: "Bachelor's Degree", salary: 'Confidential',
+                    categories: 'Logistics/Supply Chain, Manufacturing/Production, Pharmaceutical',
+                    skills: 'Manufacturing, Production, Pharmacy, Pharmaceutical, Warehouse, Warehousing, Supply Chain, Logistics',
+                    priority: 'High', platforms: ['linkedin', 'wuzzuf'], status: 'live', date: 'Apr 24, 2026',
+                    description: "Ensure the site Warehouse targets are achieved within agreed budget and timeline.\nMotivate, train and develop Warehouse staff to deliver their respective targets consistently through successful implementation of company strategies and tools.\nManage accurate inventory control and conduct periodic audits.\nDevelop and implement warehousing operations plans, policies and procedures in line with Company strategy to achieve the target plan.\nEnsure the effective implementation of policies and procedures through supervision of the site Warehouse objectives, manage the site performance, development, and motivation of employees to ensure the highest levels of performance are achieved.\nProvide professional advice and guidance to internal customers on warehousing issues and ensure effective coordination of the Warehouse activities with other departments to support the achievement of objectives.\nBuild and maintain good working relationships with key suppliers, delivery companies and other outside bodies to support the efficiency and effectiveness of the warehousing operation.\nEnsure the effective planning and development of the storage facility to ensure the integrity of goods and material supply to the production process and support the achievement of the highest standards of warehousing provision.\nAttend weekly and monthly Management Meetings to liaise and communicate on operational issues with other departments and to ensure that planned and actual warehousing operational activities meet the needs of the production process on an ongoing basis.\nCreate a tidy, clean, and safe warehouse.\nEnforce the implementation of QMS, WMS, GM and EHS standards at the warehouse in accordance with the company policies and procedures.\nFulfil CAPA actions to cover L1, L2 L3 audits.\nCreate and update standard operating procedure SOPs.\nManage an operational team of logistics operators and managers etc.\nOptimist resources to meet objectives in terms of level of safety and service, costs, and manage budgets.",
+                    requirements: "BSc. Of Pharmacy, Science or any relevant field.\n10 - 15 years' experience in Pharmaceutical industry warehousing.\nWorking knowledge of MS Office.\nGood analytical skills.\nStrong organizational and problem-solving skills.\nExcellent communication skills.",
+                    offers: "One of the highest monthly competitive paychecks\nAttractive incentive scheme\nCar allowance\nMobile and internet allowance\nContinuous training and development programs\nPromising Career Pathways"
+                }
+            ],
+            candidates: [
+                { id: 1, name: 'Ahmed Hassan', role: 'Warehouse Manager', email: 'ahmed.dev@example.com', linkedIn: 'linkedin.com/in/ahmedhassan', match: '92%', status: 'applied', source: 'linkedin' },
+                { id: 2, name: 'Sara El-Sayed', role: 'Warehouse Manager', email: 'sara.s@example.com', linkedIn: 'linkedin.com/in/sara-elsayed', match: '85%', status: 'applied', source: 'wuzzuf' }
+            ],
+            activityFeed: [
+                { icon: 'fa-rocket', color: 'var(--primary-accent)', title: 'Syndication Complete', desc: 'Warehouse Manager role successfully pushed to LinkedIn and Wuzzuf.', time: '2 hrs ago' }
+            ]
+        };
+
+        // ==========================================
+        // INIT
+        // ==========================================
+        document.addEventListener("DOMContentLoaded", () => {
+            renderRequisitionList();
+            renderKanbanBoard();
+            updateDashboardMetrics();
+            renderActivityFeed();
+        });
+
+        function setAppMode(isAdmin) {
+            const sidebar = document.getElementById('main-sidebar');
+            const header = document.getElementById('main-header');
+            if (!isAdmin) {
+                sidebar.style.display = 'none';
+                header.style.display = 'none';
+                document.body.style.justifyContent = 'center';
+            } else {
+                sidebar.style.display = 'flex';
+                header.style.display = 'flex';
+                document.body.style.justifyContent = 'flex-start';
+            }
+        }
+
+        function switchView(viewName) {
+            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            const title = document.getElementById('page-title');
+            const subtitle = document.getElementById('page-subtitle');
+
+            if (viewName === 'dashboard') {
+                document.getElementById('view-dashboard').classList.add('active');
+                document.getElementById('nav-dashboard').classList.add('active');
+                title.innerText = "Recruitment Pulse"; subtitle.innerText = "Live organizational pipeline & metrics";
+                updateDashboardMetrics(true);
+            } else if (viewName === 'req-list') {
+                document.getElementById('view-req-list').classList.add('active');
+                document.getElementById('nav-req-list').classList.add('active');
+                title.innerText = "Job Syndication Hub"; subtitle.innerText = "Approve and manage roles";
+                renderRequisitionList();
+            } else if (viewName === 'req-form') {
+                document.getElementById('view-req-form').classList.add('active');
+                document.getElementById('nav-req-list').classList.add('active');
+                title.innerText = "Create New Requisition"; subtitle.innerText = "Fill required metadata for job boards";
+            } else if (viewName === 'consolidation') {
+                document.getElementById('view-consolidation').classList.add('active');
+                document.getElementById('nav-consolidation').classList.add('active');
+                title.innerText = "Candidate Consolidation"; subtitle.innerText = "Review and screen applications";
+                renderKanbanBoard();
+            }
+        }
+
+        function quickFilterList(status) {
+            switchView('req-list');
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            const targetTab = document.getElementById(`tab-${status}`);
+            if (targetTab) targetTab.classList.add('active');
+            filterList(status, targetTab || document.querySelector('.tab'));
+        }
+
+        function filterList(status, tabElement) {
+            appState.currentFilter = status;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            if (tabElement) tabElement.classList.add('active');
+            renderRequisitionList();
+        }
+
+        // ==========================================
+        // RENDER REQUISITION LIST
+        // ==========================================
+        function renderRequisitionList() {
+            const container = document.getElementById('req-list-render-area');
+            container.innerHTML = '';
+
+            const filteredData = appState.requisitions.filter(req =>
+                appState.currentFilter === 'all' ? true : req.status === appState.currentFilter
+            );
+
+            if (filteredData.length === 0) {
+                container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:2rem;">No requests found.</p>`;
+                return;
+            }
+
+            filteredData.forEach(req => {
+                let statusBadge = '', actionBtn = '', platformBadges = '';
+
+                if (req.platforms && req.platforms.length > 0) {
+                    let badges = [];
+                    if (req.platforms.includes('linkedin')) badges.push(`<span class="plat-badge plat-li"><i class="fab fa-linkedin"></i> LinkedIn</span>`);
+                    if (req.platforms.includes('wuzzuf')) badges.push(`<span class="plat-badge plat-wz"><i class="fas fa-briefcase"></i> Wuzzuf</span>`);
+                    platformBadges = `<div class="platform-badges">${badges.join('')}</div>`;
+                }
+
+                if (req.status === 'pending') {
+                    statusBadge = `<span class="status-badge status-pending">Pending</span>`;
+                    actionBtn = `<button class="btn-action" onclick="event.stopPropagation(); approveRequest(${req.id})">Approve <i class="fas fa-check"></i></button>`;
+                } else if (req.status === 'approved') {
+                    statusBadge = `<span class="status-badge status-approved">Approved</span>`;
+                    actionBtn = `<button class="btn-publish" onclick="event.stopPropagation(); publishJob(${req.id}, this)">Publish to Boards <i class="fas fa-rocket"></i></button>`;
+                } else if (req.status === 'live') {
+                    statusBadge = `<span class="status-badge status-live">Live</span>`;
+                    // ✅ Publishing copy button only shown here — job is live/published
+                    actionBtn = `
+                <button class="btn-copy-post" onclick="event.stopPropagation(); showPublishingCopyModal(appState.requisitions.find(r=>r.id===${req.id}))">
+                    <i class="fas fa-copy"></i> View Post Copy
+                </button>
+                <button class="btn-outline" style="padding:6px 12px; border-radius:50px; font-size:0.8rem;" onclick="event.stopPropagation(); viewApplicants('${req.title}')">
+                    <i class="fas fa-users"></i> Applicants
+                </button>
+                <button class="btn-primary" style="padding:6px 12px; border-radius:50px; font-size:0.8rem;" onclick="event.stopPropagation(); openPublicApplyForm('${req.title}')">
+                    <i class="fas fa-external-link-alt"></i> Open Portal
+                </button>
+                <button class="btn-danger-outline" onclick="event.stopPropagation(); closeJob(${req.id})">
+                    <i class="fas fa-lock"></i> Close & Hire
+                </button>
+            `;
+                } else if (req.status === 'closed') {
+                    statusBadge = `<span class="status-badge status-closed"><i class="fas fa-check-circle"></i> Closed / Hired</span>`;
+                    actionBtn = `<span style="color:var(--text-muted); font-size:0.85rem;">Role Filled</span>`;
+                }
+
+                container.insertAdjacentHTML('beforeend', `
+            <div class="req-row" onclick="openJobDetails(${req.id})" title="Click to view details">
+                <div class="req-info">
+                    <div class="req-title">${req.title} <span style="color:var(--text-muted); font-size:0.9rem; font-weight:400; margin-left:10px;">#${req.id}</span></div>
+                    <div class="req-meta">
+                        <span><i class="fas fa-building"></i> ${req.dept}</span>
+                        <span><i class="fas fa-map-marker-alt"></i> ${req.loc}</span>
+                        <span class="badge">${req.workplace}</span>
+                    </div>
+                    ${platformBadges}
+                </div>
+                <div class="req-actions">
+                    ${statusBadge}
+                    ${actionBtn}
+                </div>
+            </div>
+        `);
+            });
+        }
+
+        // ==========================================
+        // SUBMIT REQUISITION — no publishing copy here
+        // ==========================================
+        function submitRequisition(e) {
+            e.preventDefault();
+            const selectedPlatforms = Array.from(document.querySelectorAll('input[name="platforms"]:checked')).map(cb => cb.value);
+            const priorityVal = document.querySelector('input[name="priority"]:checked').value;
+            let priorityText = priorityVal === 'low' ? 'Low' : priorityVal === 'high' ? 'High' : 'Medium';
+
+            const newReq = {
+                id: Math.floor(Math.random() * 9000) + 1000,
+                title: document.getElementById('input-title').value.trim(),
+                dept: document.getElementById('input-dept').value,
+                loc: document.getElementById('input-loc').value.trim(),
+                workplace: document.getElementById('input-workplace').value,
+                type: document.getElementById('input-emptype').value,
+                seniority: document.getElementById('input-seniority').value,
+                education: document.getElementById('input-education').value,
+                salary: document.getElementById('input-salary').value.trim() || 'Not specified',
+                categories: document.getElementById('input-categories').value.trim() || 'Not specified',
+                exp: document.getElementById('input-exp').value.trim(),
+                skills: document.getElementById('input-skills').value.trim(),
+                description: document.getElementById('input-desc').value.trim(),
+                requirements: document.getElementById('input-reqs').value.trim(),
+                offers: document.getElementById('input-offers').value.trim(),
+                priority: priorityText,
+                platforms: selectedPlatforms,
+                status: 'pending',  // ← starts as pending, NOT live
+                date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+            };
+
+            appState.requisitions.unshift(newReq);
+            appState.activityFeed.unshift({
+                icon: 'fa-file-signature', color: 'var(--warning)',
+                title: 'New Requisition Drafted',
+                desc: `${newReq.title} submitted for approval.`, time: 'Just now'
+            });
+
+            document.getElementById('new-req-form').reset();
+            renderActivityFeed();
+            showToast(`Requisition for "${newReq.title}" created — awaiting approval.`);
+
+            // Go to pending tab — NO publishing copy modal here
+            quickFilterList('pending');
+        }
+
+        // ==========================================
+        // PUBLISH JOB — publishing copy fires HERE only
+        // ==========================================
+        function publishJob(id, btnElement) {
+            btnElement.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Publishing...`;
+            btnElement.disabled = true;
+
+            setTimeout(() => {
+                const req = appState.requisitions.find(r => r.id === id);
+                if (req) {
+                    req.status = 'live'; // ← status becomes live
+
+                    let platText = req.platforms.join(' and ');
+                    appState.activityFeed.unshift({
+                        icon: 'fa-rocket', color: 'var(--primary-accent)',
+                        title: 'Job Successfully Published',
+                        desc: `${req.title} API payload delivered to ${platText.toUpperCase()}.`,
+                        time: 'Just now'
+                    });
+
+                    renderRequisitionList();
+                    updateDashboardMetrics();
+                    renderActivityFeed();
+
+                    // ✅ Only now — job is live — show the publishing post copy
+                    showPublishingCopyModal(req);
+                }
+            }, 1800);
+        }
+
+        // ==========================================
+        // PUBLISHING COPY MODAL
+        // ==========================================
+        function showPublishingCopyModal(req) {
+            document.getElementById('modal-title').innerHTML = `<i class="fas fa-rocket"></i> Job Published — Post Copy Ready`;
+
+            const applyLink = `https://careers.yourcompany.com/apply/req-${req.id}`;
+
+            const formatAsBullet = (text) => text ? text.split('\n').map(l => l.trim() ? '- ' + l.replace(/^[-•]\s*/, '') : '').filter(l => l).join('\n') : '';
+            const formatAsNumber = (text) => text ? text.split('\n').map((l, i) => l.trim() ? `${i + 1}- ` + l.replace(/^(\d+[-.]\s*|[-•]\s*)/, '') : '').filter(l => l).join('\n') : '';
+            const formatAsDiamond = (text) => text ? text.split('\n').map(l => l.trim() ? '· ' + l.replace(/^[-•·🔸]\s*/, '') : '').filter(l => l).join('\n') : '';
+
+            let htmlContent = `
+        <div class="publish-notice">
+            <i class="fas fa-check-circle" style="font-size:1.3rem;"></i>
+            <div>
+                <strong>${req.title}</strong> is now live on ${req.platforms.map(p => p === 'linkedin' ? 'LinkedIn' : 'Wuzzuf').join(' and ')}.
+                Use the copy below to post manually or verify the auto-submitted feed.
+            </div>
+        </div>
+    `;
+
+            if (req.platforms.includes('linkedin')) {
+                const descFormatted = formatAsBullet(req.description);
+                const reqsFormatted = formatAsNumber(req.requirements);
+                const offersFormatted = formatAsDiamond(req.offers);
+
+                let linkedInText = `We're Hiring! Join Our Team.\n \nPosition: ${req.title}\nSector: ${req.dept}\n\nAt our company, we believe in fostering a dynamic and innovative environment where talent thrives and careers grow.\n\n`;
+                linkedInText += `Responsibilities\n-------------------\n${descFormatted}\n\n------------------------------------------------------------------------------------\n \n`;
+                linkedInText += `Qualifications\n-----------------\n${reqsFormatted}\n\n`;
+                if (offersFormatted) linkedInText += `We offer:\n\n${offersFormatted}\n\n`;
+                linkedInText += `* Candidates who match the above qualifications, apply directly through our portal:\n🔗 ${applyLink}`;
+
+                htmlContent += `
+            <div style="margin-bottom:10px; font-weight:600; color:var(--linkedin);"><i class="fab fa-linkedin"></i> LinkedIn Format</div>
+            <div class="copy-box">
+                <button class="copy-btn" onclick="copyTextToClipboard('li-copy',this)"><i class="fas fa-copy"></i> Copy</button>
+                <textarea id="li-copy" readonly>${linkedInText}</textarea>
+            </div>
+        `;
+            }
+
+            if (req.platforms.includes('wuzzuf')) {
+                let wuzzufText = `Job Details\n\nExperience Needed:\n${req.exp}\nCareer Level:\n${req.seniority}\nEducation Level:\n${req.education}\n`;
+                if (req.salary && req.salary !== 'Not specified') wuzzufText += `Salary:\n${req.salary}\n`;
+                if (req.categories && req.categories !== 'Not specified') wuzzufText += `Job Categories:\n${req.categories.replace(/,/g, '\n')}\n`;
+                wuzzufText += `Skills And Tools:\n${req.skills.replace(/,/g, '\n')}\n\nJob Description\n${req.description}\n\nJob Requirements\n${req.requirements}\n\n`;
+                if (req.offers) wuzzufText += `We Offer\n${req.offers}\n\n`;
+                wuzzufText += `To apply, please fill out the official application form here:\n${applyLink}`;
+
+                htmlContent += `
+            <div style="margin-bottom:10px; margin-top:20px; font-weight:600; color:var(--wuzzuf);"><i class="fas fa-briefcase"></i> Wuzzuf Format</div>
+            <div class="copy-box">
+                <button class="copy-btn" onclick="copyTextToClipboard('wz-copy',this)"><i class="fas fa-copy"></i> Copy</button>
+                <textarea id="wz-copy" readonly>${wuzzufText}</textarea>
+            </div>
+        `;
+            }
+
+            if (req.platforms.length === 0) {
+                htmlContent += `<p style="color:var(--warning);">No publishing platforms were selected for this role.</p>`;
+            }
+
+            document.getElementById('modal-body-content').innerHTML = htmlContent;
+            document.getElementById('global-modal').classList.add('active');
+        }
+
+        function copyTextToClipboard(textareaId, btn) {
+            const el = document.getElementById(textareaId);
+            el.select(); el.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(el.value);
+            const orig = btn.innerHTML;
+            btn.innerHTML = `<i class="fas fa-check"></i> Copied`;
+            btn.style.background = 'var(--success)';
+            setTimeout(() => { btn.innerHTML = orig; btn.style.background = 'var(--glass-highlight)'; }, 2000);
+        }
+
+        // ==========================================
+        // MODALS
+        // ==========================================
+        function openJobDetails(id) {
+            const req = appState.requisitions.find(r => r.id === id);
+            if (!req) return;
+
+            document.getElementById('modal-title').innerHTML = `<i class="fas fa-briefcase"></i> Job Requisition Details`;
+            let statusColor = req.status === 'live' ? 'var(--primary-accent)' : (req.status === 'closed' ? 'var(--danger)' : 'var(--warning)');
+
+            let platformsHtml = req.platforms.map(p => {
+                if (p === 'linkedin') return `<span class="plat-badge plat-li"><i class="fab fa-linkedin"></i> LinkedIn</span>`;
+                if (p === 'wuzzuf') return `<span class="plat-badge plat-wz"><i class="fas fa-briefcase"></i> Wuzzuf</span>`;
+                return '';
+            }).join(' ');
+
+            let detailsHtml = `
+        <div class="detail-row"><div class="detail-label">Job Title</div><div class="detail-value">${req.title} (#${req.id})</div></div>
+        <div class="detail-row"><div class="detail-label">Status</div><div class="detail-value" style="color:${statusColor}; text-transform:uppercase;">${req.status}</div></div>
+        <div class="detail-row"><div class="detail-label">Department</div><div class="detail-value">${req.dept}</div></div>
+        <div class="detail-row"><div class="detail-label">Location</div><div class="detail-value">${req.loc} (${req.workplace})</div></div>
+        <div class="detail-row"><div class="detail-label">Employment Type</div><div class="detail-value">${req.type || 'Full-Time'}</div></div>
+        <div class="detail-row"><div class="detail-label">Career Level</div><div class="detail-value">${req.seniority}</div></div>
+        <div class="detail-row"><div class="detail-label">Education Req.</div><div class="detail-value">${req.education}</div></div>
+        <div class="detail-row"><div class="detail-label">Experience Req.</div><div class="detail-value">${req.exp}</div></div>
+    `;
+            if (req.salary && req.salary !== 'Not specified') detailsHtml += `<div class="detail-row"><div class="detail-label">Salary</div><div class="detail-value">${req.salary}</div></div>`;
+            if (req.categories && req.categories !== 'Not specified') detailsHtml += `<div class="detail-row"><div class="detail-label">Job Categories</div><div class="detail-value">${req.categories}</div></div>`;
+
+            detailsHtml += `
+        <div class="detail-row"><div class="detail-label">Core Skills</div><div class="detail-value" style="color:var(--primary-accent);">${req.skills}</div></div>
+        <div class="detail-row"><div class="detail-label">Target Platforms</div><div class="detail-value" style="display:flex; gap:8px;">${platformsHtml || 'None selected'}</div></div>
+        <div class="detail-block"><div class="detail-label">Job Description</div><div class="detail-value">${req.description}</div></div>
+        <div class="detail-block"><div class="detail-label">Job Requirements</div><div class="detail-value">${req.requirements}</div></div>
+    `;
+            if (req.offers) detailsHtml += `<div class="detail-block"><div class="detail-label">We Offer</div><div class="detail-value">${req.offers}</div></div>`;
+
+            // Only show "Generate Publishing Copy" button if job is live
+            if (req.status === 'live') {
+                detailsHtml += `
+            <div style="margin-top:20px; text-align:center;">
+                <button class="btn btn-outline" style="width:100%; border-color:var(--primary-accent); color:var(--primary-accent);"
+                    onclick="showPublishingCopyModal(appState.requisitions.find(r=>r.id===${req.id}))">
+                    <i class="fas fa-copy"></i> View Publishing Copy
+                </button>
+            </div>
+        `;
+            }
+
+            document.getElementById('modal-body-content').innerHTML = detailsHtml;
+            document.getElementById('global-modal').classList.add('active');
+        }
+
+        function openCandidateDetails(id) {
+            const cand = appState.candidates.find(c => c.id === id);
+            if (!cand) return;
+            document.getElementById('modal-title').innerHTML = `<i class="fas fa-user-circle"></i> Applicant Details`;
+            document.getElementById('modal-body-content').innerHTML = `
+        <div class="detail-row"><div class="detail-label">Full Name</div><div class="detail-value">${cand.name}</div></div>
+        <div class="detail-row"><div class="detail-label">Applied Role</div><div class="detail-value">${cand.role}</div></div>
+        <div class="detail-row"><div class="detail-label">Email</div><div class="detail-value"><a href="mailto:${cand.email}" style="color:var(--primary-accent); text-decoration:none;">${cand.email}</a></div></div>
+        <div class="detail-row"><div class="detail-label">LinkedIn</div><div class="detail-value"><a href="https://${cand.linkedIn}" target="_blank" style="color:var(--secondary-accent); text-decoration:none;"><i class="fab fa-linkedin"></i> View Profile</a></div></div>
+        <div class="detail-row"><div class="detail-label">AI Match Score</div><div class="detail-value" style="color:var(--success);"><i class="fas fa-bolt"></i> ${cand.match}</div></div>
+        <div class="detail-row"><div class="detail-label">Current Stage</div><div class="detail-value" style="text-transform:capitalize;">${cand.status}</div></div>
+        <div class="detail-row"><div class="detail-label">Source</div><div class="detail-value" style="text-transform:capitalize;">${cand.source}</div></div>
+        <div style="margin-top:25px; text-align:center;">
+            <button class="btn btn-outline" style="width:100%; border-color:var(--primary-accent); color:var(--primary-accent);"><i class="fas fa-file-pdf"></i> Download Rendered CV</button>
+        </div>
+    `;
+            document.getElementById('global-modal').classList.add('active');
+        }
+
+        function closeModal() { document.getElementById('global-modal').classList.remove('active'); }
+        function closeModalOutside(e) { if (e.target.id === 'global-modal') closeModal(); }
+
+        // ==========================================
+        // ACTIONS
+        // ==========================================
+        function approveRequest(id) {
+            const req = appState.requisitions.find(r => r.id === id);
+            if (req) {
+                req.status = 'approved';
+                appState.activityFeed.unshift({ icon: 'fa-check-double', color: 'var(--success)', title: 'Requisition Approved', desc: `${req.title} is ready for syndication.`, time: 'Just now' });
+                showToast(`${req.title} approved — ready to publish!`);
+                renderRequisitionList(); updateDashboardMetrics(); renderActivityFeed();
+            }
+        }
+
+        function closeJob(id) {
+            const req = appState.requisitions.find(r => r.id === id);
+            if (req) {
+                req.status = 'closed';
+                appState.activityFeed.unshift({ icon: 'fa-handshake', color: 'var(--danger)', title: 'Role Closed', desc: `${req.title} has been officially closed and filled.`, time: 'Just now' });
+                showToast(`${req.title} marked as Closed/Hired!`);
+                renderRequisitionList(); updateDashboardMetrics(); renderActivityFeed();
+            }
+        }
+
+        // ==========================================
+        // PUBLIC PORTAL
+        // ==========================================
+        function openPublicApplyForm(jobTitle) {
+            setAppMode(false);
+            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+            document.getElementById('view-public-apply').classList.add('active');
+            document.getElementById('apply-job-title').innerText = jobTitle;
+            document.getElementById('apply-job-hidden-title').value = jobTitle;
+            document.getElementById('applicant-submit-form').reset();
+            document.getElementById('cv-file-name').innerText = "Click here to upload PDF or DOCX";
+            document.getElementById('cv-drop-zone').style.borderColor = "var(--glass-border)";
+            const btn = document.getElementById('submit-application-btn');
+            btn.innerHTML = `Submit Application <i class="fas fa-paper-plane"></i>`;
+            btn.disabled = false;
+        }
+
+        function exitApplicantPreview() { setAppMode(true); switchView('req-list'); }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                document.getElementById('cv-file-name').innerText = file.name;
+                document.getElementById('cv-drop-zone').style.borderColor = "var(--success)";
+            }
+        }
+
+        function simulateFirebaseUpload(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submit-application-btn');
+            const name = document.getElementById('cand-name').value;
+            const role = document.getElementById('apply-job-hidden-title').value;
+            const email = document.getElementById('cand-email').value;
+            const linkedIn = document.getElementById('cand-li').value;
+            let source = linkedIn.includes('linkedin.com') ? 'linkedin' : 'direct';
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Uploading CV to Firebase Storage...`;
+            setTimeout(() => {
+                btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Saving metadata to Firestore...`;
+                setTimeout(() => {
+                    btn.innerHTML = `<i class="fas fa-check"></i> Application Submitted!`;
+                    showToast("Uploaded to Firebase Successfully!");
+                    const newCandidate = {
+                        id: Math.floor(Math.random() * 10000),
+                        name, role, email,
+                        linkedIn: linkedIn.replace('https://', ''),
+                        match: Math.floor(Math.random() * 20 + 80) + '%',
+                        status: 'applied', source
+                    };
+                    appState.candidates.push(newCandidate);
+                    appState.activityFeed.unshift({ icon: 'fa-user-plus', color: 'var(--success)', title: 'New Application', desc: `${name} applied for ${role}.`, time: 'Just now' });
+                    setTimeout(() => {
+                        setAppMode(true);
+                        appState.candidateFilter = role;
+                        switchView('consolidation');
+                        renderActivityFeed();
+                    }, 1200);
+                }, 1500);
+            }, 1500);
+        }
+
+        // ==========================================
+        // KANBAN
+        // ==========================================
+        function viewApplicants(jobTitle) { appState.candidateFilter = jobTitle; switchView('consolidation'); }
+        function clearApplicantFilter() { appState.candidateFilter = null; renderKanbanBoard(); }
+
+        function renderKanbanBoard() {
+            ['applied', 'screening', 'shortlisted'].forEach(col => document.getElementById(`col-${col}`).innerHTML = '');
+            let counts = { applied: 0, screening: 0, shortlisted: 0 };
+            let candidatesToDisplay = appState.candidates;
+            const subtitleEl = document.getElementById('consolidation-subtitle');
+            const clearBtnEl = document.getElementById('clear-filter-btn');
+
+            if (appState.candidateFilter) {
+                candidatesToDisplay = candidatesToDisplay.filter(c => c.role === appState.candidateFilter);
+                subtitleEl.innerHTML = `Showing applicants for: <strong style="color:var(--primary-accent);">${appState.candidateFilter}</strong>`;
+                clearBtnEl.style.display = 'block';
+            } else {
+                subtitleEl.innerText = 'Review resumes automatically parsed from Job Boards.';
+                clearBtnEl.style.display = 'none';
+            }
+
+            candidatesToDisplay.forEach(cand => {
+                counts[cand.status]++;
+                let actionButton = '';
+                if (cand.status === 'applied') actionButton = `<button class="btn-small btn-move" onclick="event.stopPropagation(); moveCandidate(${cand.id},'screening')">Screening <i class="fas fa-arrow-right"></i></button>`;
+                else if (cand.status === 'screening') actionButton = `<button class="btn-small btn-move" onclick="event.stopPropagation(); moveCandidate(${cand.id},'shortlisted')">Shortlist <i class="fas fa-check"></i></button>`;
+
+                let sourceIcon = `<i class="fas fa-file-pdf" style="color:#ff4757;"></i> Resume`;
+                if (cand.source === 'linkedin') sourceIcon = `<i class="fab fa-linkedin" style="color:var(--linkedin);"></i> LinkedIn Profile`;
+                if (cand.source === 'wuzzuf') sourceIcon = `<i class="fas fa-briefcase" style="color:var(--wuzzuf);"></i> Wuzzuf Profile`;
+
+                document.getElementById(`col-${cand.status}`).insertAdjacentHTML('beforeend', `
+            <div class="candidate-card" onclick="openCandidateDetails(${cand.id})">
+                <div class="candidate-name">${cand.name} <span style="color:var(--success); font-size:0.8rem;"><i class="fas fa-bolt"></i> ${cand.match}</span></div>
+                <div class="candidate-role">${cand.role}</div>
+                <div class="candidate-meta">
+                    <span style="background:rgba(0,0,0,0.2); padding:4px 8px; border-radius:4px; border:1px solid var(--glass-border);">${sourceIcon}</span>
+                </div>
+                ${actionButton ? `<div class="candidate-actions">${actionButton}</div>` : ''}
+            </div>
+        `);
+            });
+
+            document.getElementById('count-applied').innerText = counts.applied;
+            document.getElementById('count-screening').innerText = counts.screening;
+            document.getElementById('count-shortlisted').innerText = counts.shortlisted;
+            updateDashboardMetrics();
+        }
+
+        function moveCandidate(id, newStatus) {
+            const cand = appState.candidates.find(c => c.id === id);
+            if (cand) {
+                cand.status = newStatus;
+                appState.activityFeed.unshift({ icon: 'fa-exchange-alt', color: 'var(--primary-accent)', title: 'Candidate Progress', desc: `${cand.name} moved to ${newStatus}.`, time: 'Just now' });
+                renderKanbanBoard(); renderActivityFeed();
+            }
+        }
+
+        // ==========================================
+        // UTILITIES
+        // ==========================================
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        function toggleDropdown(el) { el.classList.toggle('active'); }
+        function selectDropdownVal(optionEl, val) {
+            const parent = optionEl.closest('.form-group');
+            parent.querySelector('.val-text').innerText = val;
+            parent.querySelector('input[type="hidden"]').value = val;
+        }
+        window.onclick = function (event) {
+            if (!event.target.closest('.custom-dropdown')) document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('active'));
+        };
+
+        function updateDashboardMetrics(animate = false) {
+            const counts = {
+                pending: appState.requisitions.filter(r => r.status === 'pending').length,
+                approved: appState.requisitions.filter(r => r.status === 'approved').length,
+                live: appState.requisitions.filter(r => r.status === 'live').length,
+                applied: appState.candidates.length
+            };
+            if (animate) {
+                animateValue('dash-pending', 0, counts.pending, 1000);
+                animateValue('dash-approved', 0, counts.approved, 1000);
+                animateValue('dash-live', 0, counts.live, 1000);
+                animateValue('dash-applied', 0, counts.applied, 1000);
+            } else {
+                document.getElementById('dash-pending').innerText = counts.pending;
+                document.getElementById('dash-approved').innerText = counts.approved;
+                document.getElementById('dash-live').innerText = counts.live;
+                document.getElementById('dash-applied').innerText = counts.applied;
+            }
+        }
+
+        function renderActivityFeed() {
+            const feedContainer = document.getElementById('dashboard-activity-feed');
+            feedContainer.innerHTML = '';
+            appState.activityFeed.slice(0, 5).forEach(act => {
+                feedContainer.insertAdjacentHTML('beforeend', `
+            <li class="activity-item">
+                <i class="fas ${act.icon}" style="color:${act.color}; font-size:1.2rem;"></i>
+                <div style="flex:1;">
+                    <strong style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                        ${act.title} <span style="font-size:0.75rem; color:var(--text-muted); font-weight:normal;">${act.time}</span>
+                    </strong>
+                    <span style="color:var(--text-muted); font-size:0.9rem;">${act.desc}</span>
+                </div>
+            </li>
+        `);
+            });
+        }
+
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const easeOut = (t) => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(easeOut(progress) * (end - start) + start);
+                if (progress < 1) window.requestAnimationFrame(step);
+                else obj.innerHTML = end;
+            };
+            window.requestAnimationFrame(step);
+        }
+    </script>
+</body>
+
+</html>
